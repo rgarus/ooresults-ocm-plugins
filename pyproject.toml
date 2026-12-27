@@ -1,0 +1,98 @@
+[build-system]
+requires = ["setuptools >= 84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ooresults-ocm-plugins"
+version = "0.4.12"
+authors = [
+    {name="Rainer Garus"},
+    {name="Arist Kozhevnikov"},
+]
+description = "OCM specific plugins for the ooresults software"
+readme = "README.rst"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Operating System :: OS Independent",
+    "Intended Audience :: End Users/Desktop",
+    "Development Status :: 4 - Beta",
+]
+keywords = ["orienteering", "sportident", "ooresults"]
+dependencies = [
+    "ooresults >= 0.4.12",
+    "lxml >= 6.2.1",
+    "requests[use_chardet_on_py3] >= 2.34.2",
+]
+
+
+[project.optional-dependencies]
+test = [
+    "pytest >= 9.2.0",
+]
+
+dev = [
+    "isort == 9.0.2",
+    "black == 25.12.0",
+    "ruff == 0.17.7",
+    "mypy == 2.4.1",
+    "types-lxml == 2026.2.16",
+]
+
+[project.urls]
+Repository = "https://github.com/rgarus/ooresults-ocm-plugins"
+Changelog = "https://github.com/rgarus/ooresults-ocm-plugins/blob/main/CHANGELOG.rst"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+required-version = "25"
+
+[tool.isort]
+profile = "black"
+force_single_line = "true"
+lines_after_imports = 2
+
+[tool.ruff.lint]
+select = ["C4", "D", "E", "F", "I", "PLC", "PLE", "PLW", "UP", "W"]
+ignore = [
+    # pycodestyle error ignore
+    "E501",  # Line too long
+
+    # pylint warning ignore
+    "PLW0603",  # Using the global statement to update {name} is discouraged
+    "PLW2901",  # Redefined loop name
+
+    # pydocstyle ignore
+    "D100",  # Missing docstring in public module
+    "D101",  # Missing docstring in public class
+    "D102",  # Missing docstring in public method
+    "D103",  # Missing docstring in public function
+    "D104",  # Missing docstring in public package
+    "D105",  # Missing docstring in magic method
+    "D106",  # Missing docstring in public nested class
+    "D107",  # Missing docstring in `__init__`
+    "D203",  # incorrect-blank-line-before-class - incompatible with D211
+    "D213",  # multi-line-summary-second-line - incompatible with D212
+
+    # pyupgrade ignore
+    "UP045",  # Use X | None for type annotations
+]
+
+[tool.ruff.lint.isort]
+force-single-line = true
+lines-after-imports = 2
+
+[tool.mypy]
+python_version = 3.13
+allow_redefinition = true
+follow_untyped_imports = true
+follow_imports = "silent"
+packages = ["ooresults_ocm_plugins", "tests"]
